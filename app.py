@@ -27,7 +27,6 @@ def health_check():
     return {"status": "healthy", "service": "quran-bot"}, 200
 
 # Initialize webhook on startup
-@app.before_first_request
 def initialize_webhook():
     """Set up webhook when the app starts"""
     from webhook_handler import setup_webhook
@@ -36,6 +35,10 @@ def initialize_webhook():
         logger.info("Webhook initialized successfully")
     except Exception as e:
         logger.error(f"Failed to initialize webhook: {e}")
+
+# Call initialization after app setup
+with app.app_context():
+    initialize_webhook()
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))

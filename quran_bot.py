@@ -59,6 +59,8 @@ async def handle_ayah_input(update: Update, context: ContextTypes.DEFAULT_TYPE) 
                 )
                 return CHOOSING_AYA
 
+            if context.user_data is None:
+                context.user_data = {}
             context.user_data['surah'] = surah
             context.user_data['ayah'] = ayah
             
@@ -86,6 +88,9 @@ async def handle_background(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     try:
         bg_choice = update.message.text.lower()
         
+        if context.user_data is None:
+            context.user_data = {}
+            
         if 'white' in bg_choice:
             context.user_data['background'] = 'white'
         elif 'black' in bg_choice:
@@ -98,7 +103,7 @@ async def handle_background(update: Update, context: ContextTypes.DEFAULT_TYPE) 
 
         reply_keyboard = [['📱 1:1 (Instagram Post)', '📲 4:5 (Instagram Story)']]
         await update.message.reply_text(
-            f"✅ {context.user_data['background'].title()} background selected!\n\n"
+            f"✅ {context.user_data.get('background', 'white').title()} background selected!\n\n"
             "📐 Kripya image ka aspect ratio choose karein:",
             reply_markup=ReplyKeyboardMarkup(reply_keyboard, one_time_keyboard=True)
         )
@@ -114,6 +119,9 @@ async def handle_ratio(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
     try:
         ratio_choice = update.message.text.lower()
         
+        if context.user_data is None:
+            context.user_data = {}
+            
         if '1:1' in ratio_choice:
             context.user_data['ratio'] = '1:1'
         elif '4:5' in ratio_choice:
@@ -124,10 +132,10 @@ async def handle_ratio(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
             )
             return CHOOSING_RATIO
 
-        surah = context.user_data['surah']
-        ayah = context.user_data['ayah']
-        background = context.user_data['background']
-        ratio = context.user_data['ratio']
+        surah = context.user_data.get('surah', 1)
+        ayah = context.user_data.get('ayah', 1)
+        background = context.user_data.get('background', 'white')
+        ratio = context.user_data.get('ratio', '1:1')
 
         await update.message.reply_text(
             "🎨 Post taiyar ho raha hai...\n⏳ Kripya thoda intezar karein...",

@@ -2,10 +2,8 @@ import os
 import logging
 import asyncio
 from flask import Blueprint, request, jsonify
-from telegram import Update
-from telegram.ext import Application
 import threading
-from quran_bot import setup_bot_handlers
+from telegram_wrapper import init_bot, process_update
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -16,34 +14,27 @@ webhook_bp = Blueprint('webhook', __name__)
 
 # Environment variables
 BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
-WEBHOOK_URL = os.getenv('WEBHOOK_URL')
+WEBHOOK_URL = os.getenv('WEBHOOK_URL', 'https://your-app-name.replit.app')
 
 if not BOT_TOKEN:
     logger.error("TELEGRAM_BOT_TOKEN environment variable is not set!")
     raise ValueError("TELEGRAM_BOT_TOKEN is required.")
 
-if not WEBHOOK_URL:
-    logger.error("WEBHOOK_URL environment variable is not set!")
-    raise ValueError("WEBHOOK_URL is required.")
-
-# Global application object
-application = None
+# Global bot object
+bot = None
 loop = None
 
-def init_bot():
-    """Initialize the bot application in a separate thread"""
-    global application, loop
+def init_bot_thread():
+    """Initialize the bot in a separate thread"""
+    global bot, loop
     try:
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         
-        # Create application
-        application = Application.builder().token(BOT_TOKEN).build()
+        # Initialize bot
+        bot = init_bot(BOT_TOKEN)
         
-        # Setup handlers
-        setup_bot_handlers(application)
-        
-        logger.info("Bot application initialized successfully")
+        logger.info("Bot initialized successfully")
         
         # Keep the loop running
         loop.run_forever()
@@ -52,13 +43,13 @@ def init_bot():
         logger.error(f"Error initializing bot: {e}")
 
 # Start bot in background thread
-bot_thread = threading.Thread(target=init_bot, daemon=True)
+bot_thread = threading.Thread(target=init_bot_thread, daemon=True)
 bot_thread.start()
 
 def setup_webhook():
     """Set up webhook URL"""
-    if not application:
-        logger.error("Bot application not initialized")
+    if not bot or not loop:
+        logger.error("Bot not initialized")
         return False
         
     webhook_url = f"{WEBHOOK_URL.rstrip('/')}/{BOT_TOKEN}"
@@ -66,12 +57,16 @@ def setup_webhook():
     def _setup():
         try:
             future = asyncio.run_coroutine_threadsafe(
-                application.bot.set_webhook(url=webhook_url), 
+                bot.set_webhook(webhook_url), 
                 loop
             )
-            future.result(timeout=10)
-            logger.info(f"Webhook set successfully to {webhook_url}")
-            return True
+            result = future.result(timeout=10)
+            if result:
+                logger.info(f"Webhook set successfully to {webhook_url}")
+                return True
+            else:
+                logger.error("Failed to set webhook")
+                return False
         except Exception as e:
             logger.error(f"Error setting webhook: {e}")
             return False
@@ -82,17 +77,15 @@ def setup_webhook():
 def webhook():
     """Receive and process updates from Telegram"""
     try:
-        if not application:
-            logger.error("Bot application not initialized")
+        if not bot or not loop:
+            logger.error("Bot not initialized")
             return jsonify({"status": "error", "message": "Bot not ready"}), 503
             
         update_data = request.get_json()
         if update_data:
-            update = Update.de_json(update_data, application.bot)
-            
             # Process update in the bot's event loop
             future = asyncio.run_coroutine_threadsafe(
-                application.process_update(update), 
+                process_update(update_data), 
                 loop
             )
             future.result(timeout=30)
