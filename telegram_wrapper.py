@@ -50,12 +50,17 @@ class TelegramBot:
                     
                     async with session.post(url, data=data) as response:
                         if response.status == 200:
+                            result = await response.json()
+                            logger.info(f"Photo sent successfully: {result}")
                             return True
                         else:
-                            logger.error(f"Error sending photo: {response.status}")
+                            error_text = await response.text()
+                            logger.error(f"Error sending photo: {response.status} - {error_text}")
                             return False
         except Exception as e:
             logger.error(f"Exception in send_photo: {e}")
+            import traceback
+            logger.error(traceback.format_exc())
             return False
     
     async def set_webhook(self, webhook_url: str) -> bool:
@@ -282,13 +287,15 @@ async def handle_ratio(chat_id: int, text: str):
                 
                 success = await bot.send_photo(chat_id, image_path, caption)
                 
-                # Clean up
-                try:
-                    os.remove(image_path)
-                except:
-                    pass
-                
-                if not success:
+                if success:
+                    logger.info(f"Image sent successfully to chat {chat_id}")
+                    # Clean up after successful send
+                    try:
+                        os.remove(image_path)
+                        logger.info(f"Cleaned up image file: {image_path}")
+                    except:
+                        pass
+                else:
                     await bot.send_message(chat_id, "❌ Image send nahi ho payi. Dobara try karein.")
             else:
                 await bot.send_message(chat_id, "❌ Image generate nahi ho payi. Dobara try karein.")
