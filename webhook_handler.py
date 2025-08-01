@@ -14,7 +14,7 @@ webhook_bp = Blueprint('webhook', __name__)
 
 # Environment variables
 BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
-WEBHOOK_URL = os.getenv('WEBHOOK_URL', 'https://your-app-name.replit.app')
+WEBHOOK_URL = os.getenv('WEBHOOK_URL', f"https://{os.getenv('REPLIT_DOMAINS', 'localhost:5000')}")
 
 if not BOT_TOKEN:
     logger.error("TELEGRAM_BOT_TOKEN environment variable is not set!")
