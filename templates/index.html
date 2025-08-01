@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Verse Generator Bot</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="text-center mb-5">
+                    <i class="fas fa-mosque fa-4x text-info mb-3"></i>
+                    <h1 class="display-4 mb-3">Quran Verse Generator Bot</h1>
+                    <p class="lead">Beautiful Quranic verse images with Arabic text and translations</p>
+                </div>
+
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="mb-4">
+                                    <i class="fab fa-telegram text-info me-2"></i>
+                                    Bot Features
+                                </h3>
+                                <ul class="list-unstyled">
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        Generate beautiful Quranic verse images
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        Arabic text with English translations
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        Multiple background options (White/Black)
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        Instagram-ready aspect ratios (1:1, 4:5)
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        Beautiful Islamic typography
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h3 class="mb-4">
+                                    <i class="fas fa-rocket text-info me-2"></i>
+                                    How to Use
+                                </h3>
+                                <div class="mb-4">
+                                    <div class="card bg-dark border-secondary">
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <i class="fas fa-paper-plane me-2"></i>
+                                                Step 1: Start the Bot
+                                            </h6>
+                                            <p class="card-text small">Send <code>/start</code> to begin</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="card bg-dark border-secondary">
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <i class="fas fa-search me-2"></i>
+                                                Step 2: Choose Verse
+                                            </h6>
+                                            <p class="card-text small">Enter Surah and Ayah (e.g., <code>1,1</code>)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="card bg-dark border-secondary">
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <i class="fas fa-palette me-2"></i>
+                                                Step 3: Customize
+                                            </h6>
+                                            <p class="card-text small">Select background and aspect ratio</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="card bg-dark border-secondary">
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <i class="fas fa-download me-2"></i>
+                                                Step 4: Download
+                                            </h6>
+                                            <p class="card-text small">Receive your beautiful image!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-globe fa-2x text-info mb-3"></i>
+                                <h5>Multiple Languages</h5>
+                                <p class="small">Arabic text with English translations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-mobile-alt fa-2x text-info mb-3"></i>
+                                <h5>Social Ready</h5>
+                                <p class="small">Perfect for Instagram posts and stories</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-heart fa-2x text-info mb-3"></i>
+                                <h5>Beautiful Design</h5>
+                                <p class="small">Elegant Islamic typography and styling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <div class="card bg-success">
+                        <div class="card-body">
+                            <h4 class="text-white mb-3">
+                                <i class="fas fa-check-circle me-2"></i>
+                                Bot Status: Online
+                            </h4>
+                            <p class="text-white mb-0">The Telegram bot is running and ready to serve!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 py-4 bg-dark">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Quran Verse Generator Bot. Made with <i class="fas fa-heart text-danger"></i> for the Muslim community.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
